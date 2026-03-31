@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+<script>
+  var password = prompt("這是一個私密網站，請輸入存取密碼：");
+  if (password !== "0092") { 
+    alert("密碼錯誤，無法進入！");
+    window.location.href = "https://www.google.com"; }
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David's Travel App with Love Monster</title>
-    <!-- 引入 Google Fonts: Playfair Display (標題) 與 Inter (內文) -->
+    <!-- 引入 Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     
     <style>
-        /* 定義指定色票與暖色調主題 */
+        /* --- 完全保留原始 CSS 變數與樣式 --- */
         :root {
-            --primary: #FF8C00;       /* 活力日落橘 */
-            --secondary: #FFE4B5;     /* 溫暖杏仁白/淺橙 */
-            --dark: #4A4A4A;          /* 深灰 */
-            --bg-light: #FFFBF5;      /* 溫暖背景底色 */
+            --primary: #FF8C00;
+            --secondary: #FFE4B5;
+            --dark: #4A4A4A;
+            --bg-light: #FFFBF5;
             --white: #FFFFFF;
-            --monster-green: #6B8E23; /* 吉祥物毛氈綠 */
+            --monster-green: #6B8E23;
             --transition: all 0.3s ease;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Inter', -apple-system, sans-serif;
@@ -32,7 +34,6 @@
             line-height: 1.6;
         }
 
-        /* 標題與吉祥物區塊 */
         header {
             background-color: var(--white);
             padding: 1.5rem 2rem;
@@ -45,26 +46,10 @@
             z-index: 100;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+        .brand { display: flex; align-items: center; gap: 1rem; }
+        .brand h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--dark); }
+        .love-monster-avatar { width: 50px; height: 50px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
 
-        .brand h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--dark);
-        }
-
-        /* SVG Love Monster 吉祥物樣式 */
-        .love-monster-avatar {
-            width: 50px;
-            height: 50px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
-        }
-
-        /* 畫面上半部：地圖區塊 */
         #map-container {
             height: 45vh;
             background-color: var(--secondary);
@@ -86,12 +71,6 @@
             opacity: 0.7;
         }
 
-        .map-placeholder h2 {
-            font-family: 'Playfair Display', serif;
-            margin-bottom: 0.5rem;
-        }
-
-        /* 下半部：主內容區 */
         .content-wrapper {
             max-width: 1100px;
             margin: 0 auto;
@@ -101,7 +80,6 @@
             gap: 3rem;
         }
 
-        /* 輸入表單樣式 */
         .form-section {
             background: var(--white);
             padding: 2.5rem;
@@ -119,219 +97,65 @@
             padding-left: 0.75rem;
         }
 
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-
-        .form-group label svg {
-            width: 18px;
-            height: 18px;
-            stroke: var(--primary);
-        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group label svg { width: 18px; height: 18px; stroke: var(--primary); }
 
         input[type="text"], textarea {
-            width: 100%;
-            padding: 0.85rem;
-            border: 1px solid #D1D1D1;
-            border-radius: 0.5rem;
-            font-size: 1rem;
-            transition: var(--transition);
-            background-color: #FAFAFA;
-        }
-
-        input[type="text"]:focus, textarea:focus {
-            border-color: var(--primary);
-            outline: none;
-            background-color: #FFF;
-            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+            width: 100%; padding: 0.85rem; border: 1px solid #D1D1D1; border-radius: 0.5rem; font-size: 1rem; transition: var(--transition); background-color: #FAFAFA;
         }
 
         /* 星星評分 */
-        .rating-wrapper {
-            display: flex;
-            flex-direction: row-reverse;
-            justify-content: flex-end;
-            gap: 0.25rem;
-        }
-
+        .rating-wrapper { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.25rem; }
         .rating-wrapper input { display: none; }
+        .rating-wrapper label { font-size: 1.8rem; color: #DDD; cursor: pointer; transition: var(--transition); }
+        .rating-wrapper label:hover, .rating-wrapper label:hover ~ label, .rating-wrapper input:checked ~ label { color: var(--primary); }
 
-        .rating-wrapper label {
-            font-size: 1.8rem;
-            color: #DDD;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .rating-wrapper label:hover,
-        .rating-wrapper label:hover ~ label,
-        .rating-wrapper input:checked ~ label {
-            color: var(--primary);
-        }
-
-        /* 上傳按鈕 */
         .upload-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.85rem;
-            background: var(--bg-light);
-            border: 2px dashed var(--primary);
-            border-radius: 0.5rem;
-            cursor: pointer;
-            transition: var(--transition);
-            font-weight: 500;
-        }
-
-        .upload-btn:hover {
-            background: var(--secondary);
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem;
+            background: var(--bg-light); border: 2px dashed var(--primary); border-radius: 0.5rem; cursor: pointer; transition: var(--transition);
         }
 
         .submit-btn {
-            width: 100%;
-            padding: 1rem;
-            background: var(--primary);
-            color: var(--white);
-            border: none;
-            border-radius: 0.5rem;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.2);
+            width: 100%; padding: 1rem; background: var(--primary); color: var(--white); border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+        }
+        .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* 新增：回饋訊息樣式 */
+        #status-msg {
+            padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem; display: none; font-weight: 600; text-align: center;
         }
 
-        .submit-btn:hover {
-            background: #e67e00;
-            transform: translateY(-2px);
-        }
+        /* Memory Wall */
+        .memory-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+        .memory-title { grid-column: 1 / -1; font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem; }
+        
+        .memory-card { background: var(--white); border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--secondary); transition: var(--transition); display: flex; flex-direction: column; }
+        .memory-card img { width: 100%; height: 160px; object-fit: cover; border-bottom: 1px solid var(--secondary); }
+        .card-content { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-title { font-weight: 600; margin-bottom: 0.25rem; }
+        .card-desc { font-size: 0.85rem; color: #666; margin-bottom: 1rem; }
+        .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--primary); font-weight: 600; }
 
-        /* Memory Wall 記憶牆 (Grid) */
-        .memory-wall {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
+        /* 特殊卡片樣式 */
+        .memory-card.featured { border: 2px solid var(--primary); background: #FFFBF0; }
+        #loading-msg { grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--primary); font-weight: 600; }
 
-        .memory-title {
-            grid-column: 1 / -1;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .memory-card {
-            background: var(--white);
-            border-radius: 0.75rem;
-            overflow: hidden;
-            border: 1px solid var(--secondary);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .memory-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        }
-
-        .card-img-placeholder {
-            height: 160px;
-            background: var(--bg-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--dark);
-            border-bottom: 1px solid var(--secondary);
-        }
-
-        .card-img-placeholder svg {
-            width: 40px;
-            height: 40px;
-            opacity: 0.6;
-            stroke: var(--primary);
-        }
-
-        .card-content {
-            padding: 1.25rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .card-title {
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-            color: var(--dark);
-        }
-
-        .card-desc {
-            font-size: 0.85rem;
-            color: #666;
-            margin-bottom: 1rem;
-        }
-
-        .card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* 特殊置中卡片：Love Monster 指定卡片 */
-        .memory-card.featured {
-            border: 2px solid var(--primary);
-            background: #FFFBF0;
-        }
-
-        .memory-card.featured .card-img-placeholder {
-            background: var(--secondary);
-        }
-
-        /* 響應式斷點 */
-        @media (min-width: 768px) {
-            .content-wrapper {
-                grid-template-columns: 350px 1fr; /* 左表單，右記憶牆 */
-            }
-        }
+        @media (min-width: 768px) { .content-wrapper { grid-template-columns: 350px 1fr; } }
     </style>
 </head>
 <body>
 
-    <!-- Header 與 Love Monster 吉祥物 -->
     <header>
         <div class="brand">
-            <!-- 手繪感 Love Monster SVG -->
             <svg class="love-monster-avatar" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="45" fill="#6B8E23" stroke="#4A5D23" stroke-width="2"/>
-                <!-- 裝飾縫線 -->
                 <circle cx="50" cy="50" r="40" fill="none" stroke="#556B2F" stroke-width="2" stroke-dasharray="5,3"/>
-                <!-- 鈕扣眼 (左) -->
                 <circle cx="40" cy="40" r="14" fill="#FFFFFF" stroke="#DDD" stroke-width="1"/>
-                <circle cx="40" cy="40" r="11" fill="none" stroke="#AAA" stroke-width="1" stroke-dasharray="2,2"/>
                 <path d="M35 35 L45 45 M45 35 L35 45" stroke="#000" stroke-width="3" stroke-linecap="round"/>
-                <!-- 縫製眼 (右) -->
                 <circle cx="70" cy="40" r="6" fill="#FF1493"/>
-                <path d="M67 40 L73 40 M70 37 L70 43" stroke="#FFF" stroke-width="1.5"/>
-                <!-- 大嘴巴與牙齒 -->
                 <path d="M 25 60 Q 50 85 75 60" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
-                <path d="M 30 63 L 33 69 L 36 63 M 42 66 L 45 73 L 48 66 M 54 66 L 57 73 L 60 66 M 66 63 L 69 69 L 72 63" fill="#FFF" stroke="#000" stroke-width="1"/>
-                <!-- 腮紅 -->
-                <circle cx="23" cy="53" r="4" fill="#FF69B4" opacity="0.6"/>
+                <path d="M 30 63 L 33 69 L 36 63 M 42 66 L 45 73 L 48 66 M 54 66 L 57 73 L 60 66" fill="#FFF" stroke="#000" stroke-width="1"/>
             </svg>
             <h1>David's travel app</h1>
         </div>
@@ -340,32 +164,27 @@
         </div>
     </header>
 
-    <!-- 地圖預留區 -->
     <div id="map-container">
         <div class="map-placeholder">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
             <h2>Google Maps Area</h2>
-            <p style="font-size: 0.9rem;">(Waiting for Google Maps API integration)</p>
         </div>
     </div>
 
     <div class="content-wrapper">
-        
-        <!-- 下半部左側：填寫表單 -->
         <div class="form-section">
             <h3>記錄新足跡</h3>
+            <div id="status-msg"></div> <!-- 狀態顯示區 -->
+            
             <form id="travel-form">
-                
-                <!-- 餐廳名稱 (指南針 Icon) -->
                 <div class="form-group">
                     <label for="restaurant">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                         餐廳名稱
                     </label>
                     <input type="text" id="restaurant" placeholder="探索了哪間美味餐廳？" required>
                 </div>
 
-                <!-- 評分 (星星 Icon) -->
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -380,156 +199,185 @@
                     </div>
                 </div>
 
-                <!-- 心情留言框 (筆記本 Icon) -->
                 <div class="form-group">
                     <label for="mood">
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         心情留言
                     </label>
-                    <textarea id="mood" rows="4" placeholder="寫下當時的心情或美味回憶..."></textarea>
+                    <textarea id="mood" rows="4" placeholder="寫下當時的心情..."></textarea>
                 </div>
 
-                <!-- 照片上傳 (相機 Icon) -->
                 <div class="form-group">
                     <label>上傳旅行照片</label>
-                    <input type="file" id="file-input" style="display: none;" accept="image/*" onchange="fileChanged()">
+                    <input type="file" id="file-input" style="display: none;" accept="image/*" required>
                     <div class="upload-btn" onclick="document.getElementById('file-input').click()">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                        <span id="upload-text">選擇照片或拖曳至此</span>
+                        <span id="upload-text">點擊選擇照片</span>
                     </div>
                 </div>
 
-                <button type="submit" class="submit-btn">儲存美好回憶</button>
+                <button type="submit" id="submit-btn" class="submit-btn">儲存美好回憶</button>
             </form>
         </div>
 
-        <!-- 下半部右側：Memory Wall 記憶牆 -->
-        <div class="memory-wall">
+        <div class="memory-wall" id="memory-wall">
             <h3 class="memory-title">我的旅行記憶牆</h3>
-
-            <!-- 1. Sushi (Tokyo) -->
-            <div class="memory-card">
-                <div class="card-img-placeholder">
-                    <!-- 壽司 Icon -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="card-title">築地特上壽司</div>
-                        <div class="card-desc">食材非常新鮮，特別是黑鮪魚大腹，入口即化。</div>
-                    </div>
-                    <div class="card-meta">
-                        <span>📍 Tokyo</span>
-                        <span>⭐⭐⭐⭐⭐</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. LOVE MONSTER 指定卡片 (置中重點) -->
+            
+            <!-- Love Monster 指定特殊卡片 (固定存在) -->
             <div class="memory-card featured">
-                <div class="card-img-placeholder" style="flex-direction: column; gap: 0.5rem;">
-                    <!-- Love Monster 近照 -->
+                <div style="height: 160px; background: var(--secondary); display: flex; align-items: center; justify-content: center;">
                     <svg width="60" height="60" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="42" fill="#6B8E23"/>
-                        <circle cx="50" cy="50" r="37" fill="none" stroke="#556B2F" stroke-width="2" stroke-dasharray="4,2"/>
                         <circle cx="35" cy="42" r="14" fill="#FFFFFF"/>
                         <path d="M30 37 L40 47 M40 37 L30 47" stroke="#000" stroke-width="3"/>
                         <path d="M 25 62 Q 50 85 75 62" fill="none" stroke="#000" stroke-width="4"/>
-                        <path d="M 30 65 L 33 70 L 36 65 M 42 67 L 45 74 L 48 67 M 54 67 L 57 74 L 60 67" fill="#FFF" stroke="#000" stroke-width="1"/>
                     </svg>
-                    <span style="font-size: 0.7rem; color: var(--dark); font-weight: bold; border: 1px dashed var(--dark); padding: 2px 4px;">DAVID & VANESSA</span>
                 </div>
                 <div class="card-content">
                     <div>
                         <div class="card-title">Tokyo Sushi</div>
                         <div class="card-desc">Amazing Vibe! (Photo placeholder)</div>
                     </div>
-                    <div class="card-meta">
-                        <span>📍 Tokyo</span>
-                        <span>5★</span>
-                    </div>
+                    <div class="card-meta"><span>📍 Tokyo</span><span>5★</span></div>
                 </div>
             </div>
 
-            <!-- 3. Cafe (Paris) -->
-            <div class="memory-card">
-                <div class="card-img-placeholder">
-                    <!-- 咖啡杯 Icon -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="card-title">左岸花神咖啡館</div>
-                        <div class="card-desc">坐在戶外喝左岸咖啡，看著巴黎街頭的人群，非常浪漫。</div>
-                    </div>
-                    <div class="card-meta">
-                        <span>📍 Paris</span>
-                        <span>⭐⭐⭐⭐</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. Pagoda (Kyoto) -->
-            <div class="memory-card">
-                <div class="card-img-placeholder">
-                    <!-- 塔/神社 Icon -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 20v-4h-4v4"></path><path d="M4 20v-4h4v4"></path><path d="M2 16l10-8 10 8"></path><path d="M6 10V6l6-4 6 4v4"></path></svg>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="card-title">清水寺三重塔</div>
-                        <div class="card-desc">充滿歷史感的木造建築，秋天的楓葉襯托得極美。</div>
-                    </div>
-                    <div class="card-meta">
-                        <span>📍 Kyoto</span>
-                        <span>⭐⭐⭐⭐⭐</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. Eiffel Tower (Paris) -->
-            <div class="memory-card">
-                <div class="card-img-placeholder">
-                    <!-- 巴黎鐵塔 Icon -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2 L3 22 M12 2 L21 22 M6 15 L18 15 M9 10 L15 10 M12 2 L12 22"></path></svg>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="card-title">艾菲爾鐵塔夜景</div>
-                        <div class="card-desc">整點的閃爍燈光秀太震撼了，冷風中喝熱紅酒很過癮。</div>
-                    </div>
-                    <div class="card-meta">
-                        <span>📍 Paris</span>
-                        <span>⭐⭐⭐⭐⭐</span>
-                    </div>
-                </div>
-            </div>
-
+            <div id="loading-msg">正在載入雲端記憶... ⏳</div>
         </div>
     </div>
 
-    <script>
-        // 表單提交處理
-        const form = document.getElementById('travel-form');
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const restaurant = document.getElementById('restaurant').value;
-            const rating = document.querySelector('input[name="rating"]:checked')?.value || 'N/A';
-            
-            alert(`回憶儲存成功！\n名稱：${restaurant}\n評分：${rating} 顆星`);
-            form.reset();
-            document.getElementById('upload-text').innerText = '選擇照片或拖曳至此';
-        });
+    <!-- Firebase SDK 整合 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-storage.js";
 
-        // 檔案名稱更新
-        function fileChanged() {
-            const fileInput = document.getElementById('file-input');
-            const uploadText = document.getElementById('upload-text');
+        // 你的 Firebase 設定
+        const firebaseConfig = {
+          apiKey: "AIzaSyDLYxYu-N9eSrf20KLxCIBA3p6crDI",
+          authDomain: "davids-travel.firebaseapp.com",
+          projectId: "davids-travel",
+          storageBucket: "davids-travel.appspot.com",
+          messagingSenderId: "619422193762",
+          appId: "1:619422193762:web:6f1f16c173ad1e3523593b"
+        };
+
+        // 初始化
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        const form = document.getElementById('travel-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const wall = document.getElementById('memory-wall');
+        const statusMsg = document.getElementById('status-msg');
+        const fileInput = document.getElementById('file-input');
+        const uploadText = document.getElementById('upload-text');
+
+        // 更新檔案選擇顯示
+        fileInput.onchange = () => {
             if (fileInput.files.length > 0) {
                 uploadText.innerText = `已選取：${fileInput.files[0].name}`;
                 uploadText.style.color = 'var(--primary)';
             }
+        };
+
+        // 顯示動態反饋
+        function showStatus(text, isError = false) {
+            statusMsg.innerText = text;
+            statusMsg.style.display = 'block';
+            statusMsg.style.backgroundColor = isError ? '#fee2e2' : '#dcfce7';
+            statusMsg.style.color = isError ? '#dc2626' : '#16a34a';
+            setTimeout(() => { statusMsg.style.display = 'none'; }, 4000);
         }
+
+        // 載入記憶牆資料
+        async function loadMemories() {
+            const loadingMsg = document.getElementById('loading-msg');
+            loadingMsg.style.display = 'block';
+            
+            try {
+                const q = query(collection(db, "memories"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                // 清除除了標題和特殊卡片以外的舊內容
+                const title = wall.querySelector('.memory-title');
+                const featured = wall.querySelector('.featured');
+                wall.innerHTML = '';
+                wall.appendChild(title);
+                wall.appendChild(featured);
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const card = document.createElement('div');
+                    card.className = 'memory-card';
+                    card.innerHTML = `
+                        <img src="${data.imageUrl}" alt="${data.restaurant}">
+                        <div class="card-content">
+                            <div>
+                                <div class="card-title">${data.restaurant}</div>
+                                <div class="card-desc">${data.mood}</div>
+                            </div>
+                            <div class="card-meta">
+                                <span>📍 Memory</span>
+                                <span>${"★".repeat(data.rating)}</span>
+                            </div>
+                        </div>
+                    `;
+                    wall.appendChild(card);
+                });
+            } catch (error) {
+                console.error("載入失敗:", error);
+            } finally {
+                loadingMsg.style.display = 'none';
+            }
+        }
+
+        // 表單提交處理
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const file = fileInput.files[0];
+            const restaurant = document.getElementById('restaurant').value;
+            const mood = document.getElementById('mood').value;
+            const rating = parseInt(document.querySelector('input[name="rating"]:checked')?.value || 5);
+
+            if (!file) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "正在上傳照片與儲存...";
+
+            try {
+                // 1. 上傳照片至 Firebase Storage
+                const storageRef = ref(storage, `photos/${Date.now()}_${file.name}`);
+                const uploadResult = await uploadBytes(storageRef, file);
+                const downloadURL = await getDownloadURL(uploadResult.ref);
+
+                // 2. 將資料存入 Firestore
+                await addDoc(collection(db, "memories"), {
+                    restaurant,
+                    rating,
+                    mood,
+                    imageUrl: downloadURL,
+                    createdAt: serverTimestamp()
+                });
+
+                showStatus("✨ 成功將回憶編織到牆上了！");
+                form.reset();
+                uploadText.innerText = "點擊選擇照片";
+                uploadText.style.color = "inherit";
+                loadMemories(); // 重新載入牆面
+            } catch (error) {
+                console.error("儲存失敗:", error);
+                showStatus("❌ 哎呀！Love Monster 弄丟了連線，請重試。", true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "儲存美好回憶";
+            }
+        };
+
+        // 初始載入
+        loadMemories();
     </script>
 </body>
 </html>
